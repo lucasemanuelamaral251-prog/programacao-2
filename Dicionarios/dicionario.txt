@@ -1,0 +1,109 @@
+def menu():
+    print("\n1 Cadastrar | 2 Consultar | 3 Atualizar | 4 Excluir | 5 Listar | 6 Resumir | 0 Sair")
+
+def cadastrar(t):
+    m = input("Matricula: ")
+    for x in t:
+        if x["mat"] == m:
+            print("[ERRO] Ja existe")
+            return
+    n = input("Nome: ")
+    i = int(input("Idade: "))
+    c = input("Curso: ")
+    mod = int(input("Modulo (1-8): "))
+    matf = input("Materia favorita: ")
+    t.append({"mat": m, "nome": n, "idade": i, "curso": c, "mod": mod, "matf": matf})
+    print("[OK] Aluno salvo")
+
+def consultar(t):
+    m = input("Matricula para buscar: ")
+    for x in t:
+        if x["mat"] == m:
+            print(f"[OK] Achei: {x}")
+            return
+    print("[AVISO] Nao possui cadastro")
+
+def atualizar(t):
+    m = input("Matricula para mudar: ")
+    for x in t:
+        if x["mat"] == m:
+            x["nome"] = input("Novo nome: ")
+            x["idade"] = int(input("Nova idade: "))
+            x["curso"] = input("Novo curso: ")
+            x["mod"] = int(input("Novo modulo: "))
+            x["matf"] = input("Nova materia: ")
+            print("[OK] Atualizado com sucesso")
+            return
+    print("[AVISO] Matricula nao encontrada")
+
+def excluir(t):
+    m = input("Matricula para apagar: ")
+    for x in t:
+        if x["mat"] == m:
+            t.remove(x)
+            print("[OK] Deletado")
+            return
+    print("[AVISO] Sem aluno")
+
+def listar(t):
+    if not t:
+        print("[AVISO] Turma vazia")
+        return
+    
+    print("Ordenar por (1-Cadastro, 2-Nome, 3-Idade, 4-Modulo): ")
+    ordem = input("Escolha: ")
+    copia = list(t)
+    
+    if ordem == "2":
+        def pega_nome(aluno):
+            return aluno["nome"]
+        copia.sort(key=pega_nome)
+    elif ordem == "3":
+        def pega_idade(aluno):
+            return aluno["idade"]
+        copia.sort(key=pega_idade)
+    elif ordem == "4":
+        def pega_modulo(aluno):
+            return aluno["mod"]
+        copia.sort(key=pega_modulo)
+        
+    for x in copia:
+        print(x)
+
+def resumir(t):
+    if not t:
+        print("[AVISO] Turma vazia")
+        return
+        
+    tot = len(t)
+    
+    soma = 0
+    for x in t:
+        soma = soma + x["idade"]
+    media = soma / tot
+    
+    print(f"[OK] Total de alunos: {tot} | Media de idade: {media:.1f}")
+
+    
+    for m in range(1, 9):
+        qtd = 0
+        for x in t:
+            if x["mod"] == m:
+                qtd = qtd + 1
+        print(f"Modulo {m}: {qtd} alunos")
+
+def main():
+    t = []
+    while True:
+        menu()
+        op = input("Escolha: ")
+        if op == "1": cadastrar(t)
+        elif op == "2": consultar(t)
+        elif op == "3": atualizar(t)
+        elif op == "4": excluir(t)
+        elif op == "5": listar(t)
+        elif op == "6": resumir(t)
+        elif op == "0": break
+        else: print("[ERRO] Opcao errada")
+
+main()

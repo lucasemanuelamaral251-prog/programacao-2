@@ -1,0 +1,38 @@
+print("Estoque:")
+
+produto =  {"caneta": 1,
+            "lápis": 67, 
+            "borracha":22}
+print (produto)
+
+print("Estoque atualizado:")
+produto["tesoura"] = 14
+produto["caneta"] = 22
+print (produto)
+
+print("Digite um produto para buscar:")
+
+pusuario = input()
+
+print(pusuario in produto)
+
+print("Ele existe no estoque? Se sim: quantidade:")
+
+if pusuario in produto:
+    print (produto[pusuario])
+else:
+    print("Não")
+
+print ("Produtos antes da exclusão da borracha")
+print (produto)
+
+v = produto.pop("borracha")
+
+print ("Produtos depois da exclusão da borracha")
+print (v, produto)
+
+for itens in produto.items():
+    print(itens) 
+
+tquantidade = sum(produto.values())
+print(f"Total: {tquantidade}")
