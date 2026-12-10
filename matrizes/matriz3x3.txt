@@ -1,0 +1,160 @@
+// Ex 15-09
+
+var matriz = [
+    [15, 40, 75],
+    [55, 85, 30],
+    [90, 10, 45]
+];
+
+função um() {
+  var soma=0;
+  var i;
+  var t= tamanho(matriz);
+  para (i=0; i<t; i=i+1){
+    soma = soma + matriz[i][i];}
+  escreva("Soma com for: "+texto(soma));
+}
+
+função dois() {
+
+  var soma=0;
+  var i;
+  var t= tamanho(matriz);
+  para (i=0; i<t; i=i+1){
+    soma = soma + matriz[i][2-i];}
+  escreva("Soma com for: "+texto(soma));
+  
+}
+
+função tres() {
+      
+  var soma1=0;
+  var i;
+  var t= tamanho(matriz);
+  para (i=0; i<t; i=i+1){
+    soma1 = soma + matriz[0][i];
+}
+  escreva("Soma linha1: "+texto(soma));
+
+  var soma2=0;
+  para (i=0; i<t; i=i+1){
+      soma2 = soma2 + matriz[1][i];}
+  escreva("Soma linha2: "+texto(soma2));
+  
+  var soma3=0;
+  para (i=0; i<t; i=i+1){
+        soma3 = soma3 + matriz[2][i];}
+  escreva("Soma linha3: "+texto(soma3));
+  }
+
+função quatro() {
+
+  var soma1=0;
+  var i;
+  var t= tamanho(matriz);
+  para (i=0; i<t; i=i+1){
+    soma1 = soma1 + matriz[i][0];
+  }
+  escreva("Soma linha1: "+texto(soma1));
+  
+  var soma2=0;
+  para (i=0; i<t; i=i+1){
+      soma2 = soma2 + matriz[i][1];}
+  escreva("Soma linha2: "+texto(soma2));
+  
+  var soma3=0;
+  para (i=0; i<t; i=i+1){
+        soma3 = soma3 + matriz[i][2];}
+  escreva("Soma linha3: "+texto(soma3));
+}
+
+função cinco() {
+
+  var soma1=0;
+  var i;
+  var t= tamanho(matriz);
+  para (i=0; i<t; i=i+1){
+    soma1 = soma1 + matriz[i][0];}
+  
+  var soma2=0;
+  para (i=0; i<t; i=i+1){
+      soma2 = soma2 + matriz[i][1];}
+    
+  var soma3=0;
+  para (i=0; i<t; i=i+1){
+        soma3 = soma3 + matriz[i][2];}
+  
+  var somat;
+  somat = soma1+soma2+soma3;
+  escreva("Soma total: "+texto(somat));
+}
+
+função seis() {
+
+  var soma1=0;
+  var i;
+  var t= tamanho(matriz);
+  para (i=0; i<t; i=i+1){
+    soma1 = soma1 + matriz[i][0];}
+  
+  var soma2=0;
+  para (i=0; i<t; i=i+1){
+      soma2 = soma2 + matriz[i][1];}
+  
+  var soma3=0;
+  para (i=0; i<t; i=i+1){
+        soma3 = soma3 + matriz[i][2];}
+  
+  var somat;
+  somat = soma1+soma2+soma3;
+  escreva("Soma total: "+texto(somat));
+  
+  var media;
+  media = somat/9;
+  escreva("Media: "+texto(media));
+  
+}
+
+
+
+var opcao = 1;
+enquanto (opcao != 0) {
+
+    escreva("===== MENU DE OPERAÇÕES =====");
+    escreva("1 - Soma da diagonal principal");
+    escreva("2 - Soma da diagonal secundária");
+    escreva("3 - Soma dos elementos de cada linha");
+    escreva("4 - Soma dos elementos de cada coluna");
+    escreva("5 - Soma de todos os elemento");
+    escreva("6 - Média de todos os elementos");
+    escreva("0 - Sair");
+    escreva("Digite a opção desejada:");
+
+    se (opcao == 1) {
+        um();
+    }
+
+    se (opcao == 2) {
+        dois();
+    }
+
+    se (opcao == 3) {
+        tres();
+    }
+
+    se (opcao == 4) {
+        quatro();
+    }
+
+    se (opcao == 5) {
+        cinco();
+    }
+
+    se (opcao == 6) {
+        seis();
+    }
+
+    se (opcao == 0) {     
+    }   
+
+}

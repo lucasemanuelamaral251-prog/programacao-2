@@ -1,0 +1,56 @@
+def func_um():
+
+  m = []
+
+  for i in range(3):
+    linha = []
+    for j in range(3):
+      print("Digite o valor da linha", i, "e colna", j)
+      valor = int(input())
+      linha.append(valor)
+    m.append(linha)
+
+  print("\nMatriz:")
+  for linha in m:
+    print(linha)
+
+  print("\nBuscar valor")
+  i = int(input("Digite a linha (0 a 2): "))
+  j = int(input("Digite a coluna (0 a 2): "))
+  print("Valor encontrado:", m[i][j])
+
+  print("\nAlterar valor")
+  i = int(input("Digite a linha (0 a 2): "))
+  j = int(input("Digite a coluna (0 a 2): "))
+  x = int(input("Digite o novo valor: "))
+  m[i][j] = x
+
+  print("Matriz:")
+  for linha in m:
+    print(linha)
+
+  print("\nDeletar valor")
+  i = int(input("Digite a linha (0 a 2): "))
+  j = int(input("Digite a coluna (0 a 2): "))
+  m[i][j] = None
+
+  print("Matriz:")
+  for linha in m:
+    print(linha)
+
+  soma_principal = 0
+  soma_secundaria = 0
+
+  for i in range(3):
+    if (m[i][i] != None):
+      soma_principal = soma_principal + m[i][i]
+
+    if (m[i][2 - i] != None):
+      soma_secundaria = soma_secundaria + m[i][2 - i]
+
+  print("Soma da diagonl principal:", soma_principal)
+  print("Soma da diagonal secundaria:", soma_secundaria)
+
+
+print("Executando o exercício da matriz")
+func_um()
